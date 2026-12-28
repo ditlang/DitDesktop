@@ -82,19 +82,29 @@ void dd_ui_currency_pill(const DDCanvas *c, int32_t x, int32_t y, const char *am
 }
 
 void dd_ui_diff_stat(const DDCanvas *c, int32_t x, int32_t y, int32_t added, int32_t removed) {
-    int32_t tot = added + removed;
-    if (tot <= 0) tot = 1;
-    int32_t aw = (40 * added) / tot;
+    if (!c || !c->fill_rect) return;
+    int64_t a = added > 0 ? added : 0;
+    int64_t r = removed > 0 ? removed : 0;
+    int64_t tot = a + r;
+    if (tot == 0) {
+        c->fill_rect(c->ctx, x, y, 42, 6, 2, 0x3E3E42);
+        return;
+    }
+    int32_t aw = (int32_t)((40 * a) / tot);
     c->fill_rect(c->ctx, x, y, aw, 6, 2, 0x89D185);
     c->fill_rect(c->ctx, x + aw + 2, y, 40 - aw, 6, 2, 0xF48771);
 }
 
 void dd_ui_download_row(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const char *name, int32_t pct) {
+    if (!c || !c->fill_rect || !c->draw_text || w <= 0) return;
     int32_t p = clamp_e(pct, 0, 100);
+    int32_t bw = w > 20 ? w - 20 : 0;
     c->fill_rect(c->ctx, x, y, w, 34, 6, 0x252526);
-    c->draw_text(c->ctx, x + 10, y + 6, name, 0xEEEEEE, 11);
-    c->fill_rect(c->ctx, x + 10, y + 24, w - 20, 4, 2, 0x333338);
-    c->fill_rect(c->ctx, x + 10, y + 24, ((w - 20) * p) / 100, 4, 2, 0x007ACC);
+    c->draw_text(c->ctx, x + 10, y + 6, name ? name : "", 0xEEEEEE, 11);
+    if (bw > 0) {
+        c->fill_rect(c->ctx, x + 10, y + 24, bw, 4, 2, 0x333338);
+        c->fill_rect(c->ctx, x + 10, y + 24, (int32_t)(((int64_t)bw * p) / 100), 4, 2, 0x007ACC);
+    }
 }
 
 void dd_ui_env_badge(const DDCanvas *c, int32_t x, int32_t y, const char *env, uint32_t color) {

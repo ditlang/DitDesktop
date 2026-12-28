@@ -162,12 +162,16 @@ void dd_ui_index_badge(const DDCanvas *c, int32_t x, int32_t y, const char *idx_
 }
 
 void dd_ui_job_card(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const char *name, int32_t pct) {
+    if (!c || !c->fill_rect || !c->stroke_rect || !c->draw_text || w <= 0) return;
     int32_t p = clamp_v4(pct, 0, 100);
+    int32_t bw = w > 24 ? w - 24 : 0;
     c->fill_rect(c->ctx, x, y, w, 46, 7, 0x252526);
     c->stroke_rect(c->ctx, x, y, w, 46, 7, 0x3A3A3E);
-    c->draw_text(c->ctx, x + 12, y + 8, name, 0xFFFFFF, 11);
-    c->fill_rect(c->ctx, x + 12, y + 28, w - 24, 6, 3, 0x333338);
-    c->fill_rect(c->ctx, x + 12, y + 28, ((w - 24) * p) / 100, 6, 3, 0x007ACC);
+    c->draw_text(c->ctx, x + 12, y + 8, name ? name : "", 0xFFFFFF, 11);
+    if (bw > 0) {
+        c->fill_rect(c->ctx, x + 12, y + 28, bw, 6, 3, 0x333338);
+        c->fill_rect(c->ctx, x + 12, y + 28, (int32_t)(((int64_t)bw * p) / 100), 6, 3, 0x007ACC);
+    }
 }
 
 void dd_ui_kernel_pill(const DDCanvas *c, int32_t x, int32_t y, const char *ver) {
@@ -235,8 +239,11 @@ void dd_ui_release_row(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const
 }
 
 void dd_ui_replica_dots(const DDCanvas *c, int32_t x, int32_t y, int32_t total, int32_t ready) {
-    for (int32_t i = 0; i < total; i++) {
-        c->fill_circle(c->ctx, x + i * 12 + 5, y + 5, 4, i < ready ? 0x4EC9B0 : 0x3E3E42);
+    if (!c || !c->fill_circle || total <= 0) return;
+    int32_t n = clamp_v4(total, 0, 32);
+    int32_t r = clamp_v4(ready, 0, n);
+    for (int32_t i = 0; i < n; i++) {
+        c->fill_circle(c->ctx, x + i * 12 + 5, y + 5, 4, i < r ? 0x4EC9B0 : 0x3E3E42);
     }
 }
 

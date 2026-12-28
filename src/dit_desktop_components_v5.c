@@ -141,11 +141,15 @@ void dd_ui_money_pill(const DDCanvas *c, int32_t x, int32_t y, const char *amoun
 }
 
 void dd_ui_transfer_row(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const char *file, int32_t pct) {
+    if (!c || !c->fill_rect || !c->draw_text || w <= 0) return;
     int32_t p = clamp_v5(pct, 0, 100);
+    int32_t bw = w > 20 ? w - 20 : 0;
     c->fill_rect(c->ctx, x, y, w, 34, 5, 0x252526);
-    c->draw_text(c->ctx, x + 10, y + 5, file, 0xEEEEEE, 10);
-    c->fill_rect(c->ctx, x + 10, y + 22, w - 20, 5, 2, 0x1B1B1D);
-    c->fill_rect(c->ctx, x + 10, y + 22, ((w - 20) * p) / 100, 5, 2, 0x007ACC);
+    c->draw_text(c->ctx, x + 10, y + 5, file ? file : "", 0xEEEEEE, 10);
+    if (bw > 0) {
+        c->fill_rect(c->ctx, x + 10, y + 22, bw, 5, 2, 0x1B1B1D);
+        c->fill_rect(c->ctx, x + 10, y + 22, (int32_t)(((int64_t)bw * p) / 100), 5, 2, 0x007ACC);
+    }
 }
 
 void dd_ui_emoji_chip(const DDCanvas *c, int32_t x, int32_t y, const char *label) {
@@ -229,11 +233,15 @@ void dd_ui_member_row(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const 
 }
 
 void dd_ui_milestone_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const char *title, int32_t pct) {
+    if (!c || !c->fill_rect || !c->draw_text || w <= 0) return;
     int32_t p = clamp_v5(pct, 0, 100);
+    int32_t bw = w > 20 ? w - 20 : 0;
     c->fill_rect(c->ctx, x, y, w, 36, 5, 0x252526);
-    c->draw_text(c->ctx, x + 10, y + 6, title, 0xFFFFFF, 10);
-    c->fill_rect(c->ctx, x + 10, y + 23, w - 20, 6, 3, 0x1B1B1D);
-    c->fill_rect(c->ctx, x + 10, y + 23, ((w - 20) * p) / 100, 6, 3, 0x4EC9B0);
+    c->draw_text(c->ctx, x + 10, y + 6, title ? title : "", 0xFFFFFF, 10);
+    if (bw > 0) {
+        c->fill_rect(c->ctx, x + 10, y + 23, bw, 6, 3, 0x1B1B1D);
+        c->fill_rect(c->ctx, x + 10, y + 23, (int32_t)(((int64_t)bw * p) / 100), 6, 3, 0x4EC9B0);
+    }
 }
 
 void dd_ui_mute_pill(const DDCanvas *c, int32_t x, int32_t y, int32_t muted) {
@@ -270,9 +278,11 @@ void dd_ui_offline_banner(const DDCanvas *c, int32_t x, int32_t y, int32_t w) {
 }
 
 void dd_ui_page_indicator(const DDCanvas *c, int32_t x, int32_t y, int32_t total, int32_t active) {
+    if (!c || !c->fill_circle || total <= 0) return;
     int32_t t = clamp_v5(total, 1, 12);
+    int32_t act = clamp_v5(active, 0, t - 1);
     for (int32_t i = 0; i < t; i++) {
-        uint32_t col = (i == active) ? 0x007ACC : 0x44444A;
+        uint32_t col = (i == act) ? 0x007ACC : 0x44444A;
         c->fill_circle(c->ctx, x + i * 12 + 4, y + 4, 3, col);
     }
 }

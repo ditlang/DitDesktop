@@ -17,10 +17,12 @@ void dd_ui_accordion(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const c
 }
 
 void dd_ui_alert_box(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h, const char *msg, uint32_t accent) {
+    if (!c || !c->fill_rect || !c->stroke_rect || !c->draw_text || w <= 0 || h <= 0) return;
+    int32_t bar_h = h > 12 ? h - 12 : h;
     c->fill_rect(c->ctx, x, y, w, h, 8, 0x252526);
     c->stroke_rect(c->ctx, x, y, w, h, 8, accent);
-    c->fill_rect(c->ctx, x, y + 6, 4, h - 12, 2, accent);
-    c->draw_text(c->ctx, x + 16, y + 12, msg, 0xEEEEEE, 12);
+    c->fill_rect(c->ctx, x, y + (h > 12 ? 6 : 0), 4, bar_h, 2, accent);
+    c->draw_text(c->ctx, x + 16, y + 12, msg ? msg : "", 0xEEEEEE, 12);
 }
 
 void dd_ui_app_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h, const char *title) {
@@ -30,8 +32,9 @@ void dd_ui_app_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h
 }
 
 void dd_ui_audio_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h, int32_t level_pct, uint32_t accent) {
+    if (!c || !c->fill_rect || w <= 0 || h <= 0) return;
     int32_t p = clamp_i(level_pct, 0, 100);
-    int32_t bars = w / 6;
+    int32_t bars = clamp_i(w / 6, 0, 128);
     int32_t lit = (bars * p) / 100;
     for (int32_t i = 0; i < bars; i++) {
         c->fill_rect(c->ctx, x + i * 6, y, 4, h, 1, i < lit ? accent : 0x333337);
@@ -70,11 +73,12 @@ void dd_ui_chart_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t
 }
 
 void dd_ui_chart_sparkline(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h, const int32_t *vals, int32_t n, uint32_t color) {
-    if (!vals || n <= 0) return;
+    if (!c || !c->fill_rect || !vals || n <= 0 || w <= 0 || h <= 0) return;
     int32_t bw = w / n;
+    if (bw <= 0) bw = 1;
     for (int32_t i = 0; i < n; i++) {
         int32_t p = clamp_i(vals[i], 0, 100);
-        int32_t bh = (h * p) / 100;
+        int32_t bh = (int32_t)(((int64_t)h * p) / 100);
         c->fill_rect(c->ctx, x + i * bw + 1, y + h - bh, bw > 2 ? bw - 2 : 1, bh > 0 ? bh : 1, 1, color);
     }
 }
@@ -138,10 +142,12 @@ void dd_ui_filter_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const 
 }
 
 void dd_ui_gauge_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t h, int32_t pct) {
+    if (!c || !c->fill_rect || w <= 0 || h <= 0) return;
     int32_t p = clamp_i(pct, 0, 100);
+    int32_t r = h / 2;
     uint32_t col = p > 80 ? 0xF14C4C : (p > 50 ? 0xDCDCAA : 0x4EC9B0);
-    c->fill_rect(c->ctx, x, y, w, h, h / 2, 0x2F2F34);
-    c->fill_rect(c->ctx, x, y, (w * p) / 100, h, h / 2, col);
+    c->fill_rect(c->ctx, x, y, w, h, r, 0x2F2F34);
+    c->fill_rect(c->ctx, x, y, (int32_t)(((int64_t)w * p) / 100), h, r, col);
 }
 
 void dd_ui_heatmap_cell(const DDCanvas *c, int32_t x, int32_t y, int32_t size, int32_t level) {
@@ -200,24 +206,32 @@ void dd_ui_number_stepper(const DDCanvas *c, int32_t x, int32_t y, const char *v
 }
 
 void dd_ui_pagination(const DDCanvas *c, int32_t x, int32_t y, int32_t total, int32_t active) {
-    for (int32_t i = 0; i < total; i++) {
-        c->fill_rect(c->ctx, x + i * 28, y, 22, 22, 5, i == active ? 0x007ACC : 0x2D2D32);
+    if (!c || !c->fill_rect || total <= 0) return;
+    int32_t n = clamp_i(total, 0, 32);
+    int32_t act = clamp_i(active, 0, n - 1);
+    for (int32_t i = 0; i < n; i++) {
+        c->fill_rect(c->ctx, x + i * 28, y, 22, 22, 5, i == act ? 0x007ACC : 0x2D2D32);
     }
 }
 
 void dd_ui_password_field(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t dots) {
+    if (!c || !c->fill_rect || !c->stroke_rect || !c->fill_circle || w <= 0) return;
+    int32_t n = clamp_i(dots, 0, 64);
     c->fill_rect(c->ctx, x, y, w, 28, 6, 0x1B1B1D);
     c->stroke_rect(c->ctx, x, y, w, 28, 6, 0x3E3E42);
-    for (int32_t i = 0; i < dots && (14 + i * 10) < w - 10; i++) {
+    for (int32_t i = 0; i < n && (14 + i * 10) < w - 10; i++) {
         c->fill_circle(c->ctx, x + 14 + i * 10, y + 14, 3, 0xDDDDDD);
     }
 }
 
 void dd_ui_pin_box(const DDCanvas *c, int32_t x, int32_t y, int32_t digits, int32_t filled) {
-    for (int32_t i = 0; i < digits; i++) {
+    if (!c || !c->fill_rect || !c->stroke_rect || !c->fill_circle || digits <= 0) return;
+    int32_t n = clamp_i(digits, 0, 16);
+    int32_t f = clamp_i(filled, 0, n);
+    for (int32_t i = 0; i < n; i++) {
         c->fill_rect(c->ctx, x + i * 38, y, 30, 36, 6, 0x1B1B1D);
-        c->stroke_rect(c->ctx, x + i * 38, y, 30, 36, 6, i < filled ? 0x007ACC : 0x45454A);
-        if (i < filled) c->fill_circle(c->ctx, x + i * 38 + 15, y + 18, 4, 0xFFFFFF);
+        c->stroke_rect(c->ctx, x + i * 38, y, 30, 36, 6, i < f ? 0x007ACC : 0x45454A);
+        if (i < f) c->fill_circle(c->ctx, x + i * 38 + 15, y + 18, 4, 0xFFFFFF);
     }
 }
 
@@ -245,8 +259,11 @@ void dd_ui_range_slider(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int3
 }
 
 void dd_ui_rating_stars(const DDCanvas *c, int32_t x, int32_t y, int32_t max_stars, int32_t filled) {
-    for (int32_t i = 0; i < max_stars; i++) {
-        c->fill_circle(c->ctx, x + i * 18 + 6, y + 6, 5, i < filled ? 0xFFD700 : 0x3E3E42);
+    if (!c || !c->fill_circle || max_stars <= 0) return;
+    int32_t n = clamp_i(max_stars, 0, 20);
+    int32_t f = clamp_i(filled, 0, n);
+    for (int32_t i = 0; i < n; i++) {
+        c->fill_circle(c->ctx, x + i * 18 + 6, y + 6, 5, i < f ? 0xFFD700 : 0x3E3E42);
     }
 }
 
@@ -257,10 +274,14 @@ void dd_ui_search_bar(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const 
 }
 
 void dd_ui_segmented_control(const DDCanvas *c, int32_t x, int32_t y, int32_t w, int32_t count, int32_t active) {
-    if (count <= 0) return;
+    if (!c || !c->fill_rect || count <= 0 || w <= 0) return;
     c->fill_rect(c->ctx, x, y, w, 28, 7, 0x252526);
     int32_t sw = w / count;
-    c->fill_rect(c->ctx, x + active * sw + 2, y + 2, sw - 4, 24, 5, 0x007ACC);
+    int32_t act = clamp_i(active, 0, count - 1);
+    int32_t inner = sw > 4 ? sw - 4 : sw;
+    if (inner > 0) {
+        c->fill_rect(c->ctx, x + act * sw + (sw > 4 ? 2 : 0), y + 2, inner, 24, 5, 0x007ACC);
+    }
 }
 
 void dd_ui_sidebar_header(const DDCanvas *c, int32_t x, int32_t y, int32_t w, const char *title) {
@@ -320,7 +341,8 @@ void dd_ui_toolbar_button(const DDCanvas *c, int32_t x, int32_t y, int32_t size,
 }
 
 void dd_ui_tree_node(const DDCanvas *c, int32_t x, int32_t y, int32_t depth, const char *label, int32_t expanded) {
-    int32_t ix = x + depth * 14;
+    if (!c || !c->draw_text) return;
+    int32_t ix = x + clamp_i(depth, 0, 16) * 14;
     c->draw_text(c->ctx, ix, y, expanded ? "v" : ">", 0x888888, 11);
-    c->draw_text(c->ctx, ix + 14, y, label, 0xDDDDDD, 12);
+    c->draw_text(c->ctx, ix + 14, y, label ? label : "", 0xDDDDDD, 12);
 }
