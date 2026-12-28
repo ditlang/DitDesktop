@@ -36,8 +36,9 @@ case "$CMD" in
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_ext.c -o build/dit_desktop_components_ext.o
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_v3.c -o build/dit_desktop_components_v3.o
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_v4.c -o build/dit_desktop_components_v4.o
-    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/hello_window.m build/dit_desktop.o build/dit_desktop_components.o build/dit_desktop_components_ext.o build/dit_desktop_components_v3.o build/dit_desktop_components_v4.o -o build/hello_window
-    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/gallery.m build/dit_desktop.o build/dit_desktop_components.o build/dit_desktop_components_ext.o build/dit_desktop_components_v3.o build/dit_desktop_components_v4.o -o build/gallery
+    clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_v5.c -o build/dit_desktop_components_v5.o
+    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/hello_window.m build/dit_desktop.o build/dit_desktop_components.o build/dit_desktop_components_ext.o build/dit_desktop_components_v3.o build/dit_desktop_components_v4.o build/dit_desktop_components_v5.o -o build/hello_window
+    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/gallery.m build/dit_desktop.o build/dit_desktop_components.o build/dit_desktop_components_ext.o build/dit_desktop_components_v3.o build/dit_desktop_components_v4.o build/dit_desktop_components_v5.o -o build/gallery
     ls -lh build/hello_window build/gallery
     ;;
   gallery)
