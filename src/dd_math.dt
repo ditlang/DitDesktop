@@ -1,0 +1,12 @@
+;; DitDesktop / src/dd_math.dt
+;; Deterministic integer math utilities for desktop UI (f60..f69)
+f60 ii>i ~ < 0 1 0 1
+f61 ii>i ~ > 0 1 0 1
+f62 i>i ~ < 0 #0 - #0 0 0
+f63 i>i ~ < 0 #0 #-1 ~ > 0 #0 #1 #0
+f64 iii>i + 0 / * - 1 0 2 #1000
+f65 iii>i S L3 - 1 0 ~ = 3 #0 #0 S L4 / * - 2 0 #1000 3 ~ < 4 #0 #0 ~ > 4 #1000 #1000 4
+f66 ii>i + * 0 0 * 1 1
+f67 ii>i S L2 - 0 * / 0 1 1 ~ < 2 #0 + 2 1 2
+f68 ii>i ~ < 1 #1 0 * / + 0 / 1 #2 1 1
+f69 ii>i ~ < 1 #1 #0 / * 0 #100 1

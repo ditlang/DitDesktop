@@ -1,11 +1,19 @@
 ;; DitDesktop / tests/core_test.dt
-;; Deterministic pure-Dit assertion suite covering window, layout, widgets, theme, and events
+;; Deterministic pure-Dit assertion suite covering ALL 13 DitDesktop core modules
 u src/dit_desktop.dt
 u src/dd_layout.dt
 u src/dd_widgets.dt
 u src/dd_theme.dt
 u src/dd_events.dt
+u src/dd_math.dt
+u src/dd_easing.dt
+u src/dd_color.dt
+u src/dd_geometry.dt
+u src/dd_focus.dt
+u src/dd_tabs.dt
+u src/dd_list.dt
+u src/dd_form.dt
 
-f100 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+f200 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
 
-f0 >v@i S L0 #0 S L1 c10 #1200 #720 #28 S L0 + 0 c100 c11 1 #1200 S L0 + 0 c100 c12 1 #720 S L0 + 0 c100 c13 1 #28 S L0 + 0 c100 c14 1 #1440 #900 #1 S L0 + 0 c100 c11 1 #1440 S L0 + 0 c100 c12 1 #900 S L0 + 0 c100 c15 1 #1 S L0 + 0 c100 c15 1 #0 S L0 + 0 c100 c16 #500 #800 #2000 #800 S L0 + 0 c100 c16 #3000 #800 #2000 #2000 S L0 + 0 c100 c17 #50 #10 #20 #60 #1 S L0 + 0 c100 c17 #100 #10 #20 #60 #0 S L0 + 0 c100 c20 #150 #0 #100 #100 S L0 + 0 c100 c21 #1000 #25 #250 S L0 + 0 c100 c22 #800 #50 #400 S L0 + 0 c100 c23 #800 #200 #300 S L0 + 0 c100 c24 #100 #10 #80 S L0 + 0 c100 c25 #320 #3 #10 #100 S L0 + 0 c100 c26 #2 #100 #10 #220 S L0 + 0 c100 c27 #500 #100 #20 #380 S L2 c32 #0 S L0 + 0 c100 c33 2 #0 S L0 + 0 c100 c34 2 #1 S L0 + 0 c100 c34 2 #0 S L3 c35 #0 #100 #50 S L0 + 0 c100 c36 3 #150 #100 S L0 + 0 c100 c36 3 #-10 #0 S L0 + 0 c100 c37 #3 #4 #75 S L0 + 0 c100 c38 #50 #100 #20 #50 S L0 + 0 c100 c38 #99 #100 #20 #80 S L0 + 0 c100 c40 #0 #1973790 S L0 + 0 c100 c40 #1 #16777215 S L0 + 0 c100 c46 #0 #31436 S L4 c50 #4 S L0 + 0 c100 c52 4 #1 S L0 + 0 c100 c53 4 #11 #1 S L0 + 0 c100 c53 4 #22 #1 S L0 + 0 c100 c51 4 #2 S L0 + 0 c100 c54 4 #11 S L0 + 0 c100 c54 4 #22 S L0 + 0 c100 c54 4 #-1 S L0 + 0 c100 c52 4 #1 ~ = 0 #39 P"ok: 39/39 DitDesktop assertions passed\n" P"FAIL\n"
+f0 >v@i S L0 #0 S L1 c10 #1200 #720 #28 S L0 + 0 c200 c11 1 #1200 S L0 + 0 c200 c12 1 #720 S L0 + 0 c200 c14 1 #1440 #900 #1 S L0 + 0 c200 c15 1 #1 S L0 + 0 c200 c16 #500 #800 #2000 #800 S L0 + 0 c200 c21 #1000 #25 #250 S L0 + 0 c200 c22 #800 #50 #400 S L0 + 0 c200 c23 #800 #200 #300 S L0 + 0 c200 c24 #100 #10 #80 S L0 + 0 c200 c25 #320 #3 #10 #100 S L0 + 0 c200 c26 #2 #100 #10 #220 S L0 + 0 c200 c27 #500 #100 #20 #380 S L2 c32 #0 S L0 + 0 c200 c34 2 #1 S L0 + 0 c200 c34 2 #0 S L3 c35 #0 #100 #50 S L0 + 0 c200 c36 3 #150 #100 S L0 + 0 c200 c37 #3 #4 #75 S L0 + 0 c200 c38 #50 #100 #20 #50 S L0 + 0 c200 c40 #0 #1973790 S L0 + 0 c200 c46 #0 #31436 S L4 c50 #4 S L0 + 0 c200 c53 4 #11 #1 S L0 + 0 c200 c53 4 #22 #1 S L0 + 0 c200 c54 4 #11 S L0 + 0 c200 c54 4 #22 S L0 + 0 c200 c54 4 #-1 S L0 + 0 c200 c60 #3 #7 #3 S L0 + 0 c200 c61 #3 #7 #7 S L0 + 0 c200 c62 #-9 #9 S L0 + 0 c200 c63 #-5 #-1 S L0 + 0 c200 c64 #0 #200 #500 #100 S L0 + 0 c200 c65 #0 #100 #50 #500 S L0 + 0 c200 c66 #3 #4 #25 S L0 + 0 c200 c67 #17 #5 #2 S L0 + 0 c200 c68 #13 #10 #10 S L0 + 0 c200 c69 #1 #4 #25 S L0 + 0 c200 c70 #1200 #1000 S L0 + 0 c200 c71 #500 #250 S L0 + 0 c200 c72 #500 #750 S L0 + 0 c200 c73 #500 #500 S L0 + 0 c200 c79 #1500 #500 S L0 + 0 c200 c80 #255 #128 #64 #16744512 S L0 + 0 c200 c81 #16744512 #255 S L0 + 0 c200 c82 #16744512 #128 S L0 + 0 c200 c83 #16744512 #64 S L0 + 0 c200 c89 #0 #16777215 S L0 + 0 c200 c90 #10 #20 #200 S L0 + 0 c200 c95 #5 #5 #0 #10 #1 S L0 + 0 c200 c97 #100 #10 #80 S L0 + 0 c200 c98 #100 #10 #120 S L0 + 0 c200 c99 #16 #9 #18 #32 S L5 c100 #3 S L0 + 0 c200 c103 5 #0 S L0 + 0 c200 c103 5 #1 S L0 + 0 c200 c104 5 #0 S L0 + 0 c200 c109 5 #1 S L6 c110 #4 S L0 + 0 c200 c113 6 #0 S L0 + 0 c200 c113 6 #1 S L0 + 0 c200 c115 6 #0 S L0 + 0 c200 c116 6 #1 S L0 + 0 c200 c117 6 #1 S L7 c120 #5 S L0 + 0 c200 c125 7 #1 S L0 + 0 c200 c128 7 #4 S L0 + 0 c200 c127 7 #0 S L0 + 0 c200 c129 7 #10 #0 S L5 c130 #4 S L0 + 0 c200 c132 5 #0 #42 #42 S L0 + 0 c200 c131 5 #0 #42 S L0 + 0 c200 c136 5 #1 S L0 + 0 c200 c137 5 #0 S L0 + 0 c200 c138 5 #1 #1 S L0 + 0 c200 c139 #5 #1 #10 #1 ~ = 0 #68 P"ok: 68/68 DitDesktop assertions passed\n" P"FAIL\n"

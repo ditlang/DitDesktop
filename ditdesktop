@@ -21,7 +21,7 @@ shift || true
 
 case "$CMD" in
   check)
-    for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_engine.dt tests/core_test.dt; do
+    for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_math.dt src/dd_easing.dt src/dd_color.dt src/dd_geometry.dt src/dd_focus.dt src/dd_tabs.dt src/dd_list.dt src/dd_form.dt src/dd_engine.dt tests/core_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done

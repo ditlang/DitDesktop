@@ -1,0 +1,12 @@
+;; DitDesktop / src/dd_geometry.dt
+;; Rect & layout geometry primitives (f90..f99)
+f90 ii>i * 0 1
+f91 ii>i + 0 1
+f92 ii>i + 0 1
+f93 ii>i + 0 / 1 #2
+f94 ii>i + 0 / 1 #2
+f95 iiii>i ~ < 0 2 #0 ~ < 0 + 2 3 ~ < 1 #0 #0 #1 #0
+f96 iiii>i ~ < + 0 1 2 #0 ~ < + 2 3 0 #0 #1
+f97 ii>i S L2 - 0 * 1 #2 ~ > 2 #0 2 #0
+f98 ii>i + 0 * 1 #2
+f99 iii>i ~ < 1 #1 #0 / * 0 2 1

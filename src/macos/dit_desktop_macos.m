@@ -205,6 +205,245 @@ void dd_icon_refresh(NSPoint o, NSColor *c) {
     arc.lineWidth = 1.5; arc.lineCapStyle = NSLineCapStyleRound; [arc stroke];
 }
 
+void dd_icon_home(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 2, o.y + 9)]; [p lineToPoint:NSMakePoint(o.x + 9, o.y + 2.5)]; [p lineToPoint:NSMakePoint(o.x + 16, o.y + 9)];
+    [p moveToPoint:NSMakePoint(o.x + 4, o.y + 9)]; [p lineToPoint:NSMakePoint(o.x + 4, o.y + 15.5)]; [p lineToPoint:NSMakePoint(o.x + 14, o.y + 15.5)]; [p lineToPoint:NSMakePoint(o.x + 14, o.y + 9)];
+    p.lineWidth = 1.4; p.lineJoinStyle = NSLineJoinStyleRound; [p stroke];
+}
+
+void dd_icon_star(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 9, o.y + 2)];
+    [p lineToPoint:NSMakePoint(o.x + 11.2, o.y + 6.8)]; [p lineToPoint:NSMakePoint(o.x + 16.5, o.y + 7.4)];
+    [p lineToPoint:NSMakePoint(o.x + 12.6, o.y + 11)]; [p lineToPoint:NSMakePoint(o.x + 13.7, o.y + 16)];
+    [p lineToPoint:NSMakePoint(o.x + 9, o.y + 13.4)]; [p lineToPoint:NSMakePoint(o.x + 4.3, o.y + 16)];
+    [p lineToPoint:NSMakePoint(o.x + 5.4, o.y + 11)]; [p lineToPoint:NSMakePoint(o.x + 1.5, o.y + 7.4)];
+    [p lineToPoint:NSMakePoint(o.x + 6.8, o.y + 6.8)]; [p closePath];
+    p.lineWidth = 1.3; p.lineJoinStyle = NSLineJoinStyleRound; [p stroke];
+}
+
+void dd_icon_heart(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 9, o.y + 15)];
+    [p curveToPoint:NSMakePoint(o.x + 2, o.y + 7) controlPoint1:NSMakePoint(o.x + 4, o.y + 12) controlPoint2:NSMakePoint(o.x + 2, o.y + 9.5)];
+    [p curveToPoint:NSMakePoint(o.x + 9, o.y + 5.5) controlPoint1:NSMakePoint(o.x + 2, o.y + 2.5) controlPoint2:NSMakePoint(o.x + 7.5, o.y + 2.5)];
+    [p curveToPoint:NSMakePoint(o.x + 16, o.y + 7) controlPoint1:NSMakePoint(o.x + 10.5, o.y + 2.5) controlPoint2:NSMakePoint(o.x + 16, o.y + 2.5)];
+    [p curveToPoint:NSMakePoint(o.x + 9, o.y + 15) controlPoint1:NSMakePoint(o.x + 16, o.y + 9.5) controlPoint2:NSMakePoint(o.x + 14, o.y + 12)];
+    p.lineWidth = 1.4; [p stroke];
+}
+
+void dd_icon_lock(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *b = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(o.x + 3, o.y + 8, 12, 8) xRadius:2 yRadius:2];
+    b.lineWidth = 1.4; [b stroke];
+    NSBezierPath *sh = [NSBezierPath bezierPath];
+    [sh appendBezierPathWithArcWithCenter:NSMakePoint(o.x + 9, o.y + 8) radius:3.5 startAngle:0 endAngle:180 clockwise:NO];
+    sh.lineWidth = 1.4; [sh stroke];
+}
+
+void dd_icon_unlock(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *b = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(o.x + 3, o.y + 8, 12, 8) xRadius:2 yRadius:2];
+    b.lineWidth = 1.4; [b stroke];
+    NSBezierPath *sh = [NSBezierPath bezierPath];
+    [sh appendBezierPathWithArcWithCenter:NSMakePoint(o.x + 10.5, o.y + 6.5) radius:3.5 startAngle:20 endAngle:180 clockwise:NO];
+    sh.lineWidth = 1.4; [sh stroke];
+}
+
+void dd_icon_bell(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 4, o.y + 13)]; [p lineToPoint:NSMakePoint(o.x + 14, o.y + 13)];
+    [p moveToPoint:NSMakePoint(o.x + 5, o.y + 13)]; [p curveToPoint:NSMakePoint(o.x + 9, o.y + 3) controlPoint1:NSMakePoint(o.x + 5, o.y + 6) controlPoint2:NSMakePoint(o.x + 6.5, o.y + 3)];
+    [p curveToPoint:NSMakePoint(o.x + 13, o.y + 13) controlPoint1:NSMakePoint(o.x + 11.5, o.y + 3) controlPoint2:NSMakePoint(o.x + 13, o.y + 6)];
+    p.lineWidth = 1.4; [p stroke];
+}
+
+void dd_icon_download(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 9, o.y + 2.5)]; [p lineToPoint:NSMakePoint(o.x + 9, o.y + 12)];
+    [p moveToPoint:NSMakePoint(o.x + 5.5, o.y + 8.5)]; [p lineToPoint:NSMakePoint(o.x + 9, o.y + 12)]; [p lineToPoint:NSMakePoint(o.x + 12.5, o.y + 8.5)];
+    [p moveToPoint:NSMakePoint(o.x + 3, o.y + 15)]; [p lineToPoint:NSMakePoint(o.x + 15, o.y + 15)];
+    p.lineWidth = 1.5; p.lineCapStyle = NSLineCapStyleRound; [p stroke];
+}
+
+void dd_icon_upload(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 9, o.y + 12.5)]; [p lineToPoint:NSMakePoint(o.x + 9, o.y + 3)];
+    [p moveToPoint:NSMakePoint(o.x + 5.5, o.y + 6.5)]; [p lineToPoint:NSMakePoint(o.x + 9, o.y + 3)]; [p lineToPoint:NSMakePoint(o.x + 12.5, o.y + 6.5)];
+    [p moveToPoint:NSMakePoint(o.x + 3, o.y + 15)]; [p lineToPoint:NSMakePoint(o.x + 15, o.y + 15)];
+    p.lineWidth = 1.5; p.lineCapStyle = NSLineCapStyleRound; [p stroke];
+}
+
+void dd_icon_copy(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *b1 = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(o.x + 6, o.y + 2, 9, 11) xRadius:1.5 yRadius:1.5]; b1.lineWidth = 1.3; [b1 stroke];
+    NSBezierPath *b2 = [NSBezierPath bezierPathWithRoundedRect:NSMakeRect(o.x + 3, o.y + 5, 9, 11) xRadius:1.5 yRadius:1.5]; b2.lineWidth = 1.3; [b2 stroke];
+}
+
+void dd_icon_menu(NSPoint o, NSColor *c) {
+    [c setStroke];
+    NSBezierPath *p = [NSBezierPath bezierPath];
+    [p moveToPoint:NSMakePoint(o.x + 3, o.y + 5)]; [p lineToPoint:NSMakePoint(o.x + 15, o.y + 5)];
+    [p moveToPoint:NSMakePoint(o.x + 3, o.y + 9)]; [p lineToPoint:NSMakePoint(o.x + 15, o.y + 9)];
+    [p moveToPoint:NSMakePoint(o.x + 3, o.y + 13)]; [p lineToPoint:NSMakePoint(o.x + 15, o.y + 13)];
+    p.lineWidth = 1.6; p.lineCapStyle = NSLineCapStyleRound; [p stroke];
+}
+
+void dd_draw_checkbox(NSPoint o, BOOL checked, NSString *label) {
+    NSRect box = NSMakeRect(o.x, o.y, 16, 16);
+    dd_draw_rounded_box(box, 4, checked ? dd_color_rgb(0x007ACC) : dd_color_rgb(0x1B1B1D), checked ? nil : dd_color_rgb(0x55555A));
+    if (checked) {
+        [[NSColor whiteColor] setStroke];
+        NSBezierPath *ck = [NSBezierPath bezierPath];
+        [ck moveToPoint:NSMakePoint(o.x + 4, o.y + 8)]; [ck lineToPoint:NSMakePoint(o.x + 7, o.y + 11.5)]; [ck lineToPoint:NSMakePoint(o.x + 12.5, o.y + 5)];
+        ck.lineWidth = 1.8; ck.lineCapStyle = NSLineCapStyleRound; [ck stroke];
+    }
+    if (label) [label drawAtPoint:NSMakePoint(o.x + 24, o.y + 1) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: [NSColor whiteColor]}];
+}
+
+void dd_draw_radio(NSPoint o, BOOL selected, NSString *label) {
+    NSBezierPath *ring = [NSBezierPath bezierPathWithOvalInRect:NSMakeRect(o.x, o.y, 16, 16)];
+    [dd_color_rgb(0x1B1B1D) setFill]; [ring fill];
+    [(selected ? dd_color_rgb(0x007ACC) : dd_color_rgb(0x55555A)) setStroke]; ring.lineWidth = 1.5; [ring stroke];
+    if (selected) {
+        [dd_color_rgb(0x007ACC) setFill];
+        [[NSBezierPath bezierPathWithOvalInRect:NSMakeRect(o.x + 4, o.y + 4, 8, 8)] fill];
+    }
+    if (label) [label drawAtPoint:NSMakePoint(o.x + 24, o.y + 1) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: [NSColor whiteColor]}];
+}
+
+void dd_draw_slider(NSRect r, int32_t pct, NSColor *accent) {
+    int32_t c = pct < 0 ? 0 : (pct > 100 ? 100 : pct);
+    CGFloat ty = r.origin.y + (r.size.height - 4) / 2;
+    dd_draw_rounded_box(NSMakeRect(r.origin.x, ty, r.size.width, 4), 2, dd_color_rgb(0x3E3E42), nil);
+    CGFloat fx = r.size.width * (c / 100.0);
+    if (fx > 0) dd_draw_rounded_box(NSMakeRect(r.origin.x, ty, fx, 4), 2, accent ?: dd_color_rgb(0x007ACC), nil);
+    [[NSColor whiteColor] setFill];
+    [[NSBezierPath bezierPathWithOvalInRect:NSMakeRect(r.origin.x + fx - 7, r.origin.y + (r.size.height - 14) / 2, 14, 14)] fill];
+}
+
+void dd_draw_dropdown(NSRect r, NSString *value, BOOL open) {
+    dd_draw_rounded_box(r, 6, dd_color_rgb(0x252526), open ? dd_color_rgb(0x007ACC) : dd_color_rgb(0x45454A));
+    if (value) [value drawAtPoint:NSMakePoint(r.origin.x + 10, r.origin.y + (r.size.height - 15) / 2) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: [NSColor whiteColor]}];
+    [dd_color_rgb(0xAAAAAA) setStroke];
+    NSBezierPath *ch = [NSBezierPath bezierPath];
+    CGFloat cx = r.origin.x + r.size.width - 16, cy = r.origin.y + r.size.height / 2;
+    [ch moveToPoint:NSMakePoint(cx - 4, cy - 2)]; [ch lineToPoint:NSMakePoint(cx, cy + 2)]; [ch lineToPoint:NSMakePoint(cx + 4, cy - 2)];
+    ch.lineWidth = 1.4; ch.lineCapStyle = NSLineCapStyleRound; [ch stroke];
+}
+
+void dd_draw_avatar(NSPoint o, CGFloat size, NSString *initials, NSColor *bg) {
+    NSBezierPath *circ = [NSBezierPath bezierPathWithOvalInRect:NSMakeRect(o.x, o.y, size, size)];
+    [(bg ?: dd_color_rgb(0x007ACC)) setFill]; [circ fill];
+    if (initials) {
+        NSDictionary *a = @{NSFontAttributeName: [NSFont systemFontOfSize:size * 0.38 weight:NSFontWeightBold], NSForegroundColorAttributeName: [NSColor whiteColor]};
+        NSSize sz = [initials sizeWithAttributes:a];
+        [initials drawAtPoint:NSMakePoint(o.x + (size - sz.width) / 2, o.y + (size - sz.height) / 2) withAttributes:a];
+    }
+}
+
+void dd_draw_chip(NSPoint o, NSString *text, BOOL active, NSColor *accent) {
+    NSDictionary *a = @{NSFontAttributeName: [NSFont systemFontOfSize:11.5 weight:NSFontWeightMedium], NSForegroundColorAttributeName: active ? [NSColor whiteColor] : dd_color_rgb(0xCCCCCC)};
+    NSSize sz = [text sizeWithAttributes:a];
+    NSRect r = NSMakeRect(o.x, o.y, sz.width + 20, sz.height + 8);
+    dd_draw_rounded_box(r, r.size.height / 2, active ? (accent ?: dd_color_rgb(0x007ACC)) : dd_color_rgb(0x2D2D30), active ? nil : dd_color_rgb(0x45454A));
+    [text drawAtPoint:NSMakePoint(o.x + 10, o.y + 4) withAttributes:a];
+}
+
+void dd_draw_spinner(NSPoint center, CGFloat radius, CGFloat phase, NSColor *color) {
+    NSBezierPath *track = [NSBezierPath bezierPathWithOvalInRect:NSMakeRect(center.x - radius, center.y - radius, radius * 2, radius * 2)];
+    [dd_color_rgb(0x333337) setStroke]; track.lineWidth = 2.5; [track stroke];
+    NSBezierPath *arc = [NSBezierPath bezierPath];
+    [arc appendBezierPathWithArcWithCenter:center radius:radius startAngle:phase endAngle:phase + 95 clockwise:NO];
+    [(color ?: dd_color_rgb(0x007ACC)) setStroke]; arc.lineWidth = 2.5; arc.lineCapStyle = NSLineCapStyleRound; [arc stroke];
+}
+
+void dd_draw_skeleton(NSRect r) {
+    dd_draw_rounded_box(r, 6, dd_color_rgb(0x2D2D32), nil);
+}
+
+void dd_draw_banner(NSRect r, NSString *text, NSColor *color) {
+    NSColor *c = color ?: dd_color_rgb(0x007ACC);
+    dd_draw_rounded_box(r, 6, [c colorWithAlphaComponent:0.18], c);
+    if (text) [text drawAtPoint:NSMakePoint(r.origin.x + 12, r.origin.y + (r.size.height - 15) / 2) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:12 weight:NSFontWeightMedium], NSForegroundColorAttributeName: [NSColor whiteColor]}];
+}
+
+void dd_draw_breadcrumb(NSPoint o, NSArray<NSString *> *items) {
+    CGFloat x = o.x;
+    NSDictionary *a = @{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: dd_color_rgb(0xBBBBBB)};
+    NSDictionary *sep = @{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: dd_color_rgb(0x666666)};
+    for (NSUInteger i = 0; i < items.count; i++) {
+        [items[i] drawAtPoint:NSMakePoint(x, o.y) withAttributes:a];
+        x += [items[i] sizeWithAttributes:a].width + 6;
+        if (i + 1 < items.count) {
+            [@"›" drawAtPoint:NSMakePoint(x, o.y) withAttributes:sep];
+            x += 12;
+        }
+    }
+}
+
+void dd_draw_tab_bar(NSRect r, NSArray<NSString *> *titles, NSInteger activeIdx) {
+    [dd_color_rgb(0x252526) setFill]; NSRectFill(r);
+    CGFloat x = r.origin.x;
+    for (NSInteger i = 0; i < (NSInteger)titles.count; i++) {
+        BOOL act = (i == activeIdx);
+        CGFloat tw = 120;
+        [(act ? dd_color_rgb(0x1E1E1E) : dd_color_rgb(0x252526)) setFill];
+        NSRectFill(NSMakeRect(x, r.origin.y, tw, r.size.height));
+        if (act) { [dd_color_rgb(0x007ACC) setFill]; NSRectFill(NSMakeRect(x, r.origin.y, tw, 2.5)); }
+        [titles[(NSUInteger)i] drawAtPoint:NSMakePoint(x + 14, r.origin.y + (r.size.height - 15) / 2) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: act ? [NSColor whiteColor] : dd_color_rgb(0x999999)}];
+        x += tw;
+    }
+}
+
+void dd_draw_stat_card(NSRect r, NSString *label, NSString *value, NSString *delta, NSColor *accent) {
+    dd_draw_rounded_box(r, 10, dd_color_rgb(0x252526), dd_color_rgb(0x3A3A3E));
+    if (label) [label drawAtPoint:NSMakePoint(r.origin.x + 14, r.origin.y + 12) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:11 weight:NSFontWeightSemibold], NSForegroundColorAttributeName: dd_color_rgb(0x888888)}];
+    if (value) [value drawAtPoint:NSMakePoint(r.origin.x + 14, r.origin.y + 30) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:22 weight:NSFontWeightBold], NSForegroundColorAttributeName: [NSColor whiteColor]}];
+    if (delta) [delta drawAtPoint:NSMakePoint(r.origin.x + 14, r.origin.y + 62) withAttributes:@{NSFontAttributeName: [NSFont systemFontOfSize:11.5 weight:NSFontWeightSemibold], NSForegroundColorAttributeName: accent ?: dd_color_rgb(0x4EC9B0)}];
+}
+
+void dd_draw_stepper(NSPoint o, NSInteger total, NSInteger current, NSColor *accent) {
+    for (NSInteger i = 0; i < total; i++) {
+        CGFloat x = o.x + i * 32;
+        if (i + 1 < total) {
+            [(i < current ? (accent ?: dd_color_rgb(0x007ACC)) : dd_color_rgb(0x3E3E42)) setFill];
+            NSRectFill(NSMakeRect(x + 14, o.y + 7, 18, 2));
+        }
+        NSColor *fc = (i <= current) ? (accent ?: dd_color_rgb(0x007ACC)) : dd_color_rgb(0x3E3E42);
+        [fc setFill];
+        [[NSBezierPath bezierPathWithOvalInRect:NSMakeRect(x, o.y, 16, 16)] fill];
+    }
+}
+
+void dd_draw_kbd(NSPoint o, NSString *shortcut) {
+    NSDictionary *a = @{NSFontAttributeName: [NSFont fontWithName:@"Menlo" size:10.5] ?: [NSFont systemFontOfSize:10.5], NSForegroundColorAttributeName: dd_color_rgb(0xDDDDDD)};
+    NSSize sz = [shortcut sizeWithAttributes:a];
+    dd_draw_rounded_box(NSMakeRect(o.x, o.y, sz.width + 12, sz.height + 6), 4, dd_color_rgb(0x2D2D30), dd_color_rgb(0x55555A));
+    [shortcut drawAtPoint:NSMakePoint(o.x + 6, o.y + 3) withAttributes:a];
+}
+
+void dd_draw_empty_state(NSRect r, NSString *title, NSString *subtitle) {
+    dd_draw_rounded_box(r, 10, dd_color_rgb(0x202022), dd_color_rgb(0x353538));
+    if (title) {
+        NSDictionary *ta = @{NSFontAttributeName: [NSFont systemFontOfSize:14 weight:NSFontWeightSemibold], NSForegroundColorAttributeName: [NSColor whiteColor]};
+        NSSize ts = [title sizeWithAttributes:ta];
+        [title drawAtPoint:NSMakePoint(r.origin.x + (r.size.width - ts.width) / 2, r.origin.y + r.size.height / 2 - 16) withAttributes:ta];
+    }
+    if (subtitle) {
+        NSDictionary *sa = @{NSFontAttributeName: [NSFont systemFontOfSize:12], NSForegroundColorAttributeName: dd_color_rgb(0x888888)};
+        NSSize ss = [subtitle sizeWithAttributes:sa];
+        [subtitle drawAtPoint:NSMakePoint(r.origin.x + (r.size.width - ss.width) / 2, r.origin.y + r.size.height / 2 + 6) withAttributes:sa];
+    }
+}
+
 // Ready-to-use desktop UI components
 void dd_draw_button(NSRect r, NSString *label, BOOL primary, BOOL hovered) {
     NSColor *bg = primary

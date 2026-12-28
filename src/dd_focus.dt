@@ -1,0 +1,12 @@
+;; DitDesktop / src/dd_focus.dt
+;; Keyboard focus ring manager: [0]=count, [1]=focused_idx (-1=none) (f100..f109)
+f100 i>i S L1 H#2 S [ 1 0 S [ + 1 #1 #-1 1
+f101 i>i ] + 0 #1
+f102 ii>i S [ + 0 #1 1 1
+f103 i>i S L1 ] 0 ~ < 1 #1 #-1 S L2 + ] + 0 #1 #1 S L3 ~ < 2 1 2 #0 S [ + 0 #1 3 3
+f104 i>i S L1 ] 0 ~ < 1 #1 #-1 S L2 - ] + 0 #1 #1 S L3 ~ < 2 #0 - 1 #1 2 S [ + 0 #1 3 3
+f105 i>i S [ + 0 #1 #-1 #-1
+f106 ii>i ~ = ] + 0 #1 1 #1 #0
+f107 ii>i S [ 0 1 1
+f108 i>i ] 0
+f109 i>i ~ > ] + 0 #1 #-1 #1 #0
