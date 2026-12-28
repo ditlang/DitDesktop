@@ -1,0 +1,30 @@
+;; DitDesktop / src/dd_widgets.dt
+;; Pure-Dit desktop widget state primitives (buttons, toggles, sliders, scroll)
+;; Function IDs: f30..f38
+
+;; f30: dd_btn_hit(px, py, bx, by) -> 1 if px >= bx and py >= by
+f30 iiii>i ~ < 0 2 #0 ~ < 1 3 #0 #1
+
+;; f31: dd_in_rect(px, bx, bw) -> 1 if bx <= px < bx + bw
+f31 iii>i ~ < 0 1 #0 ~ < 0 + 1 2 #1 #0
+
+;; f32: dd_toggle_new(initial) -> allocates toggle state (0 or 1)
+f32 i>i S L1 H#1 S [ 1 ~ = 0 #0 #0 #1 1
+
+;; f33: dd_toggle_get(t) -> current toggle value (0 or 1)
+f33 i>i ] 0
+
+;; f34: dd_toggle_flip(t) -> flips 0 <-> 1, returns new value
+f34 i>i S L1 ~ = ] 0 #0 #1 #0 S [ 0 1 1
+
+;; f35: dd_slider_new(min_v, max_v, val) -> allocates slider [min, max, val]
+f35 iii>i S L3 H#3 S [ 3 0 S [ + 3 #1 1 S [ + 3 #2 2 3
+
+;; f36: dd_slider_set(s, val) -> clamps and stores value, returns new value
+f36 ii>i S L2 ] 0 S L3 ] + 0 #1 S L4 ~ < 1 2 2 ~ > 1 3 3 1 S [ + 0 #2 4 4
+
+;; f37: dd_progress_pct(val, max_v) -> percentage 0..100
+f37 ii>i ~ < 1 #1 #0 S L2 / * 0 #100 1 ~ < 2 #0 #0 ~ > 2 #100 #100 2
+
+;; f38: dd_scroll_clamp(offset, total, visible) -> clamps scroll offset >= 0
+f38 iii>i S L3 - 1 2 S L4 ~ > 3 #0 3 #0 ~ < 0 #0 #0 ~ > 0 4 4 0

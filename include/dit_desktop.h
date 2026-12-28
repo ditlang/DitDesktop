@@ -30,8 +30,30 @@ void dd_icon_plus(NSPoint origin, NSColor *color);
 void dd_icon_folder(NSPoint origin, NSColor *color);
 void dd_icon_trash(NSPoint origin, NSColor *color);
 void dd_icon_pencil(NSPoint origin, NSColor *color);
+void dd_icon_settings(NSPoint origin, NSColor *color);
+void dd_icon_terminal(NSPoint origin, NSColor *color);
+void dd_icon_warning(NSPoint origin, NSColor *color);
+void dd_icon_check(NSPoint origin, NSColor *color);
+void dd_icon_close(NSPoint origin, NSColor *color);
+void dd_icon_refresh(NSPoint origin, NSColor *color);
 
-// OS dialogs, clipboard & shell helpers
+// Ready-to-use desktop UI components
+void dd_draw_button(NSRect r, NSString *label, BOOL primary, BOOL hovered);
+void dd_draw_badge(NSPoint origin, NSString *text, NSColor *bg, NSColor *fg);
+void dd_draw_card(NSRect r, NSString *title, NSString *body);
+void dd_draw_progress_bar(NSRect r, int32_t pct, NSColor *accent);
+void dd_draw_toggle_switch(NSPoint origin, BOOL isOn, NSColor *accent);
+void dd_draw_input_box(NSRect r, NSString *text, NSString *placeholder, BOOL focused);
+void dd_draw_toast(NSRect bounds, NSString *text, NSColor *accent);
+void dd_draw_divider_h(CGFloat x, CGFloat y, CGFloat width, NSColor *color);
+void dd_draw_divider_v(CGFloat x, CGFloat y, CGFloat height, NSColor *color);
+void dd_draw_tooltip(NSPoint origin, NSString *text);
+void dd_draw_modal(NSRect bounds, CGFloat w, CGFloat h, NSString *title);
+
+// OS dialogs, alerts, clipboard & shell helpers
+void dd_alert(NSString *title, NSString *message);
+BOOL dd_confirm(NSString *title, NSString *message);
+NSString *dd_prompt(NSString *title, NSString *defaultValue);
 NSString *dd_open_file_dialog(void);
 NSString *dd_open_folder_dialog(void);
 NSString *dd_save_file_dialog(NSString *defaultName);

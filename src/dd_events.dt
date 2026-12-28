@@ -1,0 +1,22 @@
+;; DitDesktop / src/dd_events.dt
+;; Deterministic ring-buffer event queue for desktop apps (pure Dit)
+;; Layout: [0]=cap, [1]=head, [2]=count, [3..3+cap-1]=event codes
+;; Function IDs: f50..f55
+
+;; f50: dd_ev_new(cap) -> allocates event queue
+f50 i>i S L1 H + 0 #3 S [ 1 0 S [ + 1 #1 #0 S [ + 1 #2 #0 1
+
+;; f51: dd_ev_count(q) -> queued event count
+f51 i>i ] + 0 #2
+
+;; f52: dd_ev_is_empty(q) -> 1 if empty, 0 otherwise
+f52 i>i ~ = ] + 0 #2 #0 #1 #0
+
+;; f53: dd_ev_push(q, code) -> enqueues event, returns 1 on success, 0 if full
+f53 ii>i S L2 ] 0 S L3 ] + 0 #1 S L4 ] + 0 #2 ~ < 4 2 S L5 + 3 4 S L6 ~ < 5 2 5 - 5 2 S [ + + 0 #3 6 1 S [ + 0 #2 + 4 #1 #1 #0
+
+;; f54: dd_ev_pop(q) -> dequeues oldest event (-1 if empty)
+f54 i>i S L1 ] 0 S L2 ] + 0 #1 S L3 ] + 0 #2 ~ > 3 #0 S L4 ] + + 0 #3 2 S L5 + 2 #1 S L6 ~ < 5 1 5 #0 S [ + 0 #1 6 S [ + 0 #2 - 3 #1 4 #-1
+
+;; f55: dd_ev_clear(q) -> resets queue head & count
+f55 i>i S [ + 0 #1 #0 S [ + 0 #2 #0 #0

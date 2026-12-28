@@ -1,0 +1,27 @@
+;; DitDesktop / src/dd_layout.dt
+;; Deterministic fixed-point desktop layout helpers (zero floats, pure Dit)
+;; Function IDs: f20..f27
+
+;; f20: dd_clamp(val, lo, hi)
+f20 iii>i ~ < 0 1 1 ~ > 0 2 2 0
+
+;; f21: dd_split_h(total_w, ratio_pct) -> left pane width (0..100%)
+f21 ii>i / * 0 c20 1 #0 #100 #100
+
+;; f22: dd_split_v(total_h, ratio_pct) -> top pane height (0..100%)
+f22 ii>i / * 0 c20 1 #0 #100 #100
+
+;; f23: dd_center(container, item) -> centered offset
+f23 ii>i / - 0 1 #2
+
+;; f24: dd_pad(size, pad) -> inner size after padding both sides
+f24 ii>i S L2 - 0 * 1 #2 ~ > 2 #0 2 #0
+
+;; f25: dd_grid_w(total_w, cols, gap) -> width of each equal grid column
+f25 iii>i ~ < 1 #1 #0 / - 0 * - 1 #1 2 1
+
+;; f26: dd_grid_x(col_idx, col_w, gap) -> x coordinate of column index
+f26 iii>i * 0 + 1 2
+
+;; f27: dd_align_right(container_w, item_w, margin) -> right-aligned x
+f27 iii>i - - 0 1 2

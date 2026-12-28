@@ -1,7 +1,11 @@
 ;; DitDesktop / tests/core_test.dt
-;; Deterministic pure-Dit assertion suite for window geometry & hit-testing
+;; Deterministic pure-Dit assertion suite covering window, layout, widgets, theme, and events
 u src/dit_desktop.dt
+u src/dd_layout.dt
+u src/dd_widgets.dt
+u src/dd_theme.dt
+u src/dd_events.dt
 
 f100 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
 
-f0 >v@i S L0 #0 S L1 c10 #1200 #720 #28 S L0 + 0 c100 c11 1 #1200 S L0 + 0 c100 c12 1 #720 S L0 + 0 c100 c13 1 #28 S L0 + 0 c100 c14 1 #1440 #900 #1 S L0 + 0 c100 c11 1 #1440 S L0 + 0 c100 c12 1 #900 S L0 + 0 c100 c15 1 #1 S L0 + 0 c100 c15 1 #0 S L0 + 0 c100 c16 #500 #800 #2000 #800 S L0 + 0 c100 c16 #3000 #800 #2000 #2000 S L0 + 0 c100 c17 #50 #10 #20 #60 #1 S L0 + 0 c100 c17 #100 #10 #20 #60 #0 ~ = 0 #12 P"ok: 12/12 DitDesktop assertions passed\n" P"FAIL\n"
+f0 >v@i S L0 #0 S L1 c10 #1200 #720 #28 S L0 + 0 c100 c11 1 #1200 S L0 + 0 c100 c12 1 #720 S L0 + 0 c100 c13 1 #28 S L0 + 0 c100 c14 1 #1440 #900 #1 S L0 + 0 c100 c11 1 #1440 S L0 + 0 c100 c12 1 #900 S L0 + 0 c100 c15 1 #1 S L0 + 0 c100 c15 1 #0 S L0 + 0 c100 c16 #500 #800 #2000 #800 S L0 + 0 c100 c16 #3000 #800 #2000 #2000 S L0 + 0 c100 c17 #50 #10 #20 #60 #1 S L0 + 0 c100 c17 #100 #10 #20 #60 #0 S L0 + 0 c100 c20 #150 #0 #100 #100 S L0 + 0 c100 c21 #1000 #25 #250 S L0 + 0 c100 c22 #800 #50 #400 S L0 + 0 c100 c23 #800 #200 #300 S L0 + 0 c100 c24 #100 #10 #80 S L0 + 0 c100 c25 #320 #3 #10 #100 S L0 + 0 c100 c26 #2 #100 #10 #220 S L0 + 0 c100 c27 #500 #100 #20 #380 S L2 c32 #0 S L0 + 0 c100 c33 2 #0 S L0 + 0 c100 c34 2 #1 S L0 + 0 c100 c34 2 #0 S L3 c35 #0 #100 #50 S L0 + 0 c100 c36 3 #150 #100 S L0 + 0 c100 c36 3 #-10 #0 S L0 + 0 c100 c37 #3 #4 #75 S L0 + 0 c100 c38 #50 #100 #20 #50 S L0 + 0 c100 c38 #99 #100 #20 #80 S L0 + 0 c100 c40 #0 #1973790 S L0 + 0 c100 c40 #1 #16777215 S L0 + 0 c100 c46 #0 #31436 S L4 c50 #4 S L0 + 0 c100 c52 4 #1 S L0 + 0 c100 c53 4 #11 #1 S L0 + 0 c100 c53 4 #22 #1 S L0 + 0 c100 c51 4 #2 S L0 + 0 c100 c54 4 #11 S L0 + 0 c100 c54 4 #22 S L0 + 0 c100 c54 4 #-1 S L0 + 0 c100 c52 4 #1 ~ = 0 #39 P"ok: 39/39 DitDesktop assertions passed\n" P"FAIL\n"

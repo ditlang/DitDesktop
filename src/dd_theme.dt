@@ -1,0 +1,27 @@
+;; DitDesktop / src/dd_theme.dt
+;; Ready-to-use Dark (0) and Light (1) desktop design tokens (0x00RRGGBB)
+;; Function IDs: f40..f47
+
+;; f40: dd_bg(mode) -> window background
+f40 i>i ~ = 0 #0 #1973790 #16777215
+
+;; f41: dd_surface(mode) -> card / panel surface
+f41 i>i ~ = 0 #0 #2434342 #15987699
+
+;; f42: dd_surface_hover(mode) -> hovered row/button background
+f42 i>i ~ = 0 #0 #3026478 #15066597
+
+;; f43: dd_border(mode) -> subtle 1px border
+f43 i>i ~ = 0 #0 #4144964 #13948116
+
+;; f44: dd_fg(mode) -> primary text foreground
+f44 i>i ~ = 0 #0 #15527148 #1973790
+
+;; f45: dd_fg_muted(mode) -> secondary / label text
+f45 i>i ~ = 0 #0 #9737364 #6974058
+
+;; f46: dd_accent(mode) -> primary accent blue (#007ACC)
+f46 i>i ~ = 0 #0 #31436 #31436
+
+;; f47: dd_danger(mode) -> error / delete red (#F14C4C)
+f47 i>i ~ = 0 #0 #15813708 #13382451

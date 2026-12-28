@@ -1,0 +1,8 @@
+;; DitDesktop / src/dd_engine.dt
+;; Combined pure-Dit desktop library entry point (dit build --lib)
+;; Exports dit_f10..dit_f55 for macOS, Linux, and Windows hosts.
+u src/dit_desktop.dt
+u src/dd_layout.dt
+u src/dd_widgets.dt
+u src/dd_theme.dt
+u src/dd_events.dt
