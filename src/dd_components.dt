@@ -1,0 +1,17 @@
+;; DitDesktop / src/dd_components.dt
+;; Pure-Dit component metadata & cross-platform catalog helpers (f140..f144)
+
+;; f140: dd_comp_count() -> total cross-platform DDCanvas components
+f140 >i #50
+
+;; f141: dd_comp_is_valid(id) -> 1 if id in 0..49
+f141 i>i ~ < 0 #0 #0 ~ < 0 #50 #1 #0
+
+;; f142: dd_comp_row_y(base_y, idx, row_h) -> stacked vertical position
+f142 iii>i + 0 * 1 2
+
+;; f143: dd_comp_col_x(base_x, idx, col_w) -> horizontal grid position
+f143 iii>i + 0 * 1 2
+
+;; f144: dd_comp_pct(val, max_v) -> clamped 0..100 percentage
+f144 ii>i ~ < 1 #1 #0 S L2 / * 0 #100 1 ~ < 2 #0 #0 ~ > 2 #100 #100 2

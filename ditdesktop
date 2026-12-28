@@ -21,7 +21,7 @@ shift || true
 
 case "$CMD" in
   check)
-    for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_math.dt src/dd_easing.dt src/dd_color.dt src/dd_geometry.dt src/dd_focus.dt src/dd_tabs.dt src/dd_list.dt src/dd_form.dt src/dd_engine.dt tests/core_test.dt; do
+    for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_math.dt src/dd_easing.dt src/dd_color.dt src/dd_geometry.dt src/dd_focus.dt src/dd_tabs.dt src/dd_list.dt src/dd_form.dt src/dd_components.dt src/dd_engine.dt tests/core_test.dt; do
       echo "checking $f"
       "$DIT_BIN" check "$f"
     done
@@ -32,8 +32,9 @@ case "$CMD" in
   build)
     mkdir -p build
     "$DIT_BIN" build --lib src/dd_engine.dt build/dit_desktop.o
-    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/hello_window.m build/dit_desktop.o -o build/hello_window
-    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/gallery.m build/dit_desktop.o -o build/gallery
+    clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components.c -o build/dit_desktop_components.o
+    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/hello_window.m build/dit_desktop.o build/dit_desktop_components.o -o build/hello_window
+    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/gallery.m build/dit_desktop.o build/dit_desktop_components.o -o build/gallery
     ls -lh build/hello_window build/gallery
     ;;
   gallery)
