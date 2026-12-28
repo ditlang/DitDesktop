@@ -1,0 +1,7 @@
+;; DitDesktop / tests/core_test.dt
+;; Deterministic pure-Dit assertion suite for window geometry & hit-testing
+u src/dit_desktop.dt
+
+f100 ii>i@i ~ = 0 1 #1 S P"FAIL\n" #0
+
+f0 >v@i S L0 #0 S L1 c10 #1200 #720 #28 S L0 + 0 c100 c11 1 #1200 S L0 + 0 c100 c12 1 #720 S L0 + 0 c100 c13 1 #28 S L0 + 0 c100 c14 1 #1440 #900 #1 S L0 + 0 c100 c11 1 #1440 S L0 + 0 c100 c12 1 #900 S L0 + 0 c100 c15 1 #1 S L0 + 0 c100 c15 1 #0 S L0 + 0 c100 c16 #500 #800 #2000 #800 S L0 + 0 c100 c16 #3000 #800 #2000 #2000 S L0 + 0 c100 c17 #50 #10 #20 #60 #1 S L0 + 0 c100 c17 #100 #10 #20 #60 #0 ~ = 0 #12 P"ok: 12/12 DitDesktop assertions passed\n" P"FAIL\n"

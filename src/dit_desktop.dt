@@ -1,0 +1,28 @@
+;; DitDesktop / src/dit_desktop.dt
+;; Pure-Dit desktop window state, DPI scaling, and hit-testing helpers
+;; Function IDs: f10..f17
+
+;; f10: dd_win_new(width, height, titlebar_h) -> allocates desktop window struct
+;; Layout: [0]=width, [1]=height, [2]=titlebar_h, [3]=focused(1), [4]=fullscreen(0)
+f10 iii>i S L3 H#5 S [ 3 0 S [ + 3 #1 1 S [ + 3 #2 2 S [ + 3 #3 #1 S [ + 3 #4 #0 3
+
+;; f11: dd_win_width(win) -> window width
+f11 i>i ] 0
+
+;; f12: dd_win_height(win) -> window height
+f12 i>i ] + 0 #1
+
+;; f13: dd_win_titlebar_h(win) -> titlebar height
+f13 i>i ] + 0 #2
+
+;; f14: dd_win_set_size(win, width, height) -> updates size, returns 1
+f14 iii>i S [ 0 1 S [ + 0 #1 2 #1
+
+;; f15: dd_win_toggle_fullscreen(win) -> flips fullscreen flag, returns new state
+f15 i>i S L1 ~ = ] + 0 #4 #0 #1 #0 S [ + 0 #4 1 1
+
+;; f16: dd_clamp_dim(val, min_v, max_v) -> clamps dimension to [min_v, max_v]
+f16 iii>i ~ < 0 1 1 ~ > 0 2 2 0
+
+;; f17: dd_hit_box(px, py, bx, bw) -> 1 if bx <= px < bx+bw and py >= 0
+f17 iiii>i ~ < 1 #0 #0 ~ < 0 2 #0 ~ < 0 + 2 3 #1 #0

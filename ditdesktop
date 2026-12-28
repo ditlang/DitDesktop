@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+DIT_BIN="${DIT:-}"
+if [ -z "$DIT_BIN" ]; then
+  if command -v dit >/dev/null 2>&1; then
+    DIT_BIN="$(command -v dit)"
+  elif [ -x "$ROOT/../Dit/dit" ]; then
+    DIT_BIN="$ROOT/../Dit/dit"
+  else
+    echo "error: dit compiler not found. Set DIT=/path/to/dit" >&2
+    exit 1
+  fi
+fi
+
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  check)
+    "$DIT_BIN" check src/dit_desktop.dt
+    "$DIT_BIN" check tests/core_test.dt
+    ;;
+  test)
+    "$DIT_BIN" run tests/core_test.dt
+    ;;
+  build)
+    mkdir -p build
+    "$DIT_BIN" build --lib src/dit_desktop.dt build/dit_desktop.o
+    clang -O2 -fobjc-arc -Iinclude -framework Cocoa src/macos/dit_desktop_macos.m examples/hello_window.m build/dit_desktop.o -o build/hello_window
+    ls -lh build/hello_window
+    ;;
+  run)
+    "$0" build
+    ./build/hello_window
+    ;;
+  help|*)
+    cat <<'EOF'
+DitDesktop CLI (lightweight desktop shell & windowing layer for Dit)
+
+Usage:
+  ./ditdesktop check   Type & effect check pure-Dit modules and tests
+  ./ditdesktop test    Run deterministic pure-Dit assertions
+  ./ditdesktop build   Build example native macOS window app
+  ./ditdesktop run     Build and launch example window
+EOF
+    ;;
+esac
