@@ -2,10 +2,10 @@
 ;; Pure-Dit component metadata & cross-platform catalog helpers (f140..f144)
 
 ;; f140: dd_comp_count() -> total cross-platform DDCanvas components
-f140 >i #50
+f140 >i #100
 
-;; f141: dd_comp_is_valid(id) -> 1 if id in 0..49
-f141 i>i ~ < 0 #0 #0 ~ < 0 #50 #1 #0
+;; f141: dd_comp_is_valid(id) -> 1 if id in 0..99
+f141 i>i ~ < 0 #0 #0 ~ < 0 #100 #1 #0
 
 ;; f142: dd_comp_row_y(base_y, idx, row_h) -> stacked vertical position
 f142 iii>i + 0 * 1 2
