@@ -60,4 +60,9 @@ clang -O2 src/windows/dit_desktop_win32.c -Iinclude -lgdi32 -luser32 -c -o build
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Licensed under either of:
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or https://www.apache.org/licenses/LICENSE-2.0)
+- MIT License ([LICENSE-MIT](LICENSE-MIT) or https://opensource.org/licenses/MIT)
+
+at your option (`MIT OR Apache-2.0`).
