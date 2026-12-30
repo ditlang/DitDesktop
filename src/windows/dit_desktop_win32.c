@@ -43,13 +43,23 @@ static LRESULT CALLBACK dd_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
         case WM_KEYDOWN:
             if (g_win_state.cbs.on_key) {
-                int32_t mods = (GetKeyState(VK_CONTROL) < 0 ? 1 : 0) | (GetKeyState(VK_SHIFT) < 0 ? 2 : 0);
+                int32_t mods = (GetKeyState(VK_SHIFT) < 0 ? 0x01 : 0) | (GetKeyState(VK_CONTROL) < 0 ? 0x04 : 0);
                 g_win_state.cbs.on_key((int32_t)wp, mods);
             }
             return 0;
         case WM_LBUTTONDOWN:
             if (g_win_state.cbs.on_mouse_down) {
                 g_win_state.cbs.on_mouse_down((int32_t)(short)LOWORD(lp), (int32_t)(short)HIWORD(lp), 1);
+            }
+            return 0;
+        case WM_MBUTTONDOWN:
+            if (g_win_state.cbs.on_mouse_down) {
+                g_win_state.cbs.on_mouse_down((int32_t)(short)LOWORD(lp), (int32_t)(short)HIWORD(lp), 2);
+            }
+            return 0;
+        case WM_RBUTTONDOWN:
+            if (g_win_state.cbs.on_mouse_down) {
+                g_win_state.cbs.on_mouse_down((int32_t)(short)LOWORD(lp), (int32_t)(short)HIWORD(lp), 3);
             }
             return 0;
         case WM_MOUSEMOVE:

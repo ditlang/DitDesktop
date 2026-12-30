@@ -95,6 +95,7 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
     gtk_widget_add_controller(win, key_ctrl);
 
     GtkGesture *click = gtk_gesture_click_new();
+    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(click), 0);
     g_signal_connect(click, "pressed", G_CALLBACK(on_click_pressed), NULL);
     gtk_widget_add_controller(area, GTK_EVENT_CONTROLLER(click));
 

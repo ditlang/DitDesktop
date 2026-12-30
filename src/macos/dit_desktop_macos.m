@@ -689,13 +689,29 @@ static NSView *g_dd_mac_view = nil;
     if (g_dd_mac_cbs.on_key) {
         NSString *chars = event.charactersIgnoringModifiers;
         int32_t kv = (chars.length > 0) ? (int32_t)[chars characterAtIndex:0] : (int32_t)event.keyCode;
-        g_dd_mac_cbs.on_key(kv, (int32_t)event.modifierFlags);
+        NSEventModifierFlags f = event.modifierFlags;
+        int32_t mods = 0;
+        if (f & NSEventModifierFlagShift) mods |= 0x01;
+        if ((f & NSEventModifierFlagControl) || (f & NSEventModifierFlagCommand)) mods |= 0x04;
+        g_dd_mac_cbs.on_key(kv, mods);
     }
 }
 - (void)mouseDown:(NSEvent *)event {
     if (g_dd_mac_cbs.on_mouse_down) {
         NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
         g_dd_mac_cbs.on_mouse_down((int32_t)p.x, (int32_t)p.y, 1);
+    }
+}
+- (void)otherMouseDown:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_mouse_down) {
+        NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
+        g_dd_mac_cbs.on_mouse_down((int32_t)p.x, (int32_t)p.y, 2);
+    }
+}
+- (void)rightMouseDown:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_mouse_down) {
+        NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
+        g_dd_mac_cbs.on_mouse_down((int32_t)p.x, (int32_t)p.y, 3);
     }
 }
 - (void)mouseMoved:(NSEvent *)event {
