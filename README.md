@@ -6,6 +6,8 @@ An ultra-compact, reusable desktop windowing & OS shell framework for **[Dit](ht
 
 ```text
 ditlang/Dit          → Compiler & language (ARM64 bootstrap, LLVM IR, C-ABI --lib)
+ditlang/DitOS        → Universal bare-metal microkernel OS (`src/ditos/ditos_backend.h`)
+ditlang/DitShield    → Bare-metal security microkernel & 9-language SDK
 ditlang/DitNative    → Cross-platform UI framework (React Native / Flutter alternative)
 ditlang/DitDesktop   → Desktop windowing & OS shell (macOS AppKit, Linux GTK4, Windows Win32)
 ditlang/DitEditor    → VS Code alternative built on Dit + DitDesktop
