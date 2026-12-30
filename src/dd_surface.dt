@@ -1,0 +1,34 @@
+;; DitDesktop / src/dd_surface.dt
+;; Pure-Dit reusable UI surface / pixel rasterizer helpers (zero I/O effects)
+;; All functions take <= 4 integer args for full ditc / ARM64 / Win32 / Linux parity.
+;; Function IDs: f150..f159
+
+;; f150: dd_clamp_u8(v) -> clamps integer to [0, 255]
+f150 i>i ~ < 0 #0 #0 ~ > 0 #255 #255 0
+
+;; f151: dd_pack_rgb24(r, g, b) -> packed 0x00RRGGBB with clamped channels
+f151 iii>i + + * c150 0 #65536 * c150 1 #256 c150 2
+
+;; f152: dd_in_band(v, lo, hi) -> 1 if lo <= v < hi
+f152 iii>i ~ < 0 1 #0 ~ < 0 2 #1 #0
+
+;; f153: dd_in_box(dx, dy, w, h) -> 1 if 0 <= dx < w and 0 <= dy < h
+f153 iiii>i ~ = c152 0 #0 2 #1 c152 1 #0 3 #0
+
+;; f154: dd_on_box_edge(dx, dy, w, h) -> 1 if inside [0,w)x[0,h) and on 1px border
+f154 iiii>i ~ = c153 0 1 2 3 #0 #0 ~ = 0 #0 #1 ~ = 1 #0 #1 ~ = 0 - 2 #1 #1 ~ = 1 - 3 #1 #1 #0
+
+;; f155: dd_blend_ch(fg, bg, alpha255) -> (fg*a + bg*(255-a)) / 255
+f155 iii>i / + * 0 2 * 1 - #255 2 #255
+
+;; f156: dd_blend_rgb(fg, bg, alpha255) -> blended 0x00RRGGBB
+f156 iii>i S L3 / 0 #65536 S L4 - / 0 #256 * 3 #256 S L5 - 0 * / 0 #256 #256 S L6 / 1 #65536 S L7 - / 1 #256 * 6 #256 c151 c155 3 6 2 c155 4 7 2 c155 5 - 1 * / 1 #256 #256 2
+
+;; f157: dd_select_box_color(edge_or_in, fill, border, bg) -> 0=bg, 1=fill, 2=border
+f157 iiii>i ~ = 0 #2 2 ~ = 0 #1 1 3
+
+;; f158: dd_is_hline(px, x0, x1, on_y) -> 1 if on_y!=0 and x0 <= px < x1
+f158 iiii>i ~ = 3 #0 #0 c152 0 1 2
+
+;; f159: dd_is_vline(py, y0, y1, on_x) -> 1 if on_x!=0 and y0 <= py < y1
+f159 iiii>i ~ = 3 #0 #0 c152 0 1 2

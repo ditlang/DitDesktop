@@ -2,7 +2,7 @@
 // Native Windows Win32 API backend for DitDesktop (zero external runtime).
 // Build: clang -O2 src/windows/dit_desktop_win32.c -Iinclude -lgdi32 -luser32 -o DitDesktop.exe
 
-#include "../include/dit_desktop_common.h"
+#include "../../include/dit_desktop_common.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -14,7 +14,8 @@
 
 typedef struct {
     const char *title;
-    DDDrawCallback draw_cb;
+    DDCallbacks cbs;
+    HWND hwnd;
 } DDWinState;
 
 static DDWinState g_win_state;
@@ -29,8 +30,8 @@ static LRESULT CALLBACK dd_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             HBRUSH bg = CreateSolidBrush(RGB(0x1E, 0x1E, 0x1E));
             FillRect(hdc, &rc, bg);
             DeleteObject(bg);
-            if (g_win_state.draw_cb) {
-                g_win_state.draw_cb(hdc, (int32_t)(rc.right - rc.left), (int32_t)(rc.bottom - rc.top));
+            if (g_win_state.cbs.on_draw) {
+                g_win_state.cbs.on_draw(hdc, (int32_t)(rc.right - rc.left), (int32_t)(rc.bottom - rc.top));
             } else {
                 SetBkMode(hdc, TRANSPARENT);
                 SetTextColor(hdc, RGB(0xEE, 0xEE, 0xEE));
@@ -40,6 +41,32 @@ static LRESULT CALLBACK dd_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             EndPaint(hwnd, &ps);
             return 0;
         }
+        case WM_KEYDOWN:
+            if (g_win_state.cbs.on_key) {
+                int32_t mods = (GetKeyState(VK_CONTROL) < 0 ? 1 : 0) | (GetKeyState(VK_SHIFT) < 0 ? 2 : 0);
+                g_win_state.cbs.on_key((int32_t)wp, mods);
+            }
+            return 0;
+        case WM_LBUTTONDOWN:
+            if (g_win_state.cbs.on_mouse_down) {
+                g_win_state.cbs.on_mouse_down((int32_t)(short)LOWORD(lp), (int32_t)(short)HIWORD(lp), 1);
+            }
+            return 0;
+        case WM_MOUSEMOVE:
+            if (g_win_state.cbs.on_mouse_move) {
+                g_win_state.cbs.on_mouse_move((int32_t)(short)LOWORD(lp), (int32_t)(short)HIWORD(lp), 0);
+            }
+            return 0;
+        case WM_MOUSEWHEEL:
+            if (g_win_state.cbs.on_scroll) {
+                g_win_state.cbs.on_scroll(0, (int32_t)GET_WHEEL_DELTA_WPARAM(wp));
+            }
+            return 0;
+        case WM_SIZE:
+            if (g_win_state.cbs.on_resize) {
+                g_win_state.cbs.on_resize((int32_t)LOWORD(lp), (int32_t)HIWORD(lp));
+            }
+            return 0;
         case WM_DESTROY:
             PostQuitMessage(0);
             return 0;
@@ -48,9 +75,10 @@ static LRESULT CALLBACK dd_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     }
 }
 
-int dd_platform_run_window(const char *title, int32_t width, int32_t height, DDDrawCallback draw_cb) {
+int dd_platform_run_app(const char *title, int32_t width, int32_t height, const DDCallbacks *cbs) {
+    memset(&g_win_state, 0, sizeof(g_win_state));
     g_win_state.title = title ? title : "DitDesktop";
-    g_win_state.draw_cb = draw_cb;
+    if (cbs) g_win_state.cbs = *cbs;
     HINSTANCE hInst = GetModuleHandleA(NULL);
     WNDCLASSA wc = {0};
     wc.lpfnWndProc = dd_wnd_proc;
@@ -68,12 +96,55 @@ int dd_platform_run_window(const char *title, int32_t width, int32_t height, DDD
         NULL, NULL, hInst, NULL
     );
     if (!hwnd) return -1;
+    g_win_state.hwnd = hwnd;
 
     MSG msg;
     while (GetMessageA(&msg, NULL, 0, 0) > 0) {
         TranslateMessage(&msg);
         DispatchMessageA(&msg);
     }
+    g_win_state.hwnd = NULL;
+    return 0;
+}
+
+int dd_platform_run_window(const char *title, int32_t width, int32_t height, DDDrawCallback draw_cb) {
+    DDCallbacks cbs;
+    memset(&cbs, 0, sizeof(cbs));
+    cbs.on_draw = draw_cb;
+    return dd_platform_run_app(title, width, height, &cbs);
+}
+
+void dd_platform_request_redraw(void) {
+    if (g_win_state.hwnd) {
+        InvalidateRect(g_win_state.hwnd, NULL, FALSE);
+    }
+}
+
+int dd_blit_rgb24(void *ctx, const uint8_t *rgb24, int32_t width, int32_t height) {
+    if (!ctx || !rgb24 || width <= 0 || height <= 0) return -1;
+    HDC hdc = (HDC)ctx;
+    int stride = (width * 3 + 3) & ~3;
+    uint8_t *bgr = (uint8_t *)HeapAlloc(GetProcessHeap(), 0, (SIZE_T)stride * (SIZE_T)height);
+    if (!bgr) return -1;
+    for (int32_t y = 0; y < height; y++) {
+        const uint8_t *src = rgb24 + y * width * 3;
+        uint8_t *dst = bgr + y * stride;
+        for (int32_t x = 0; x < width; x++) {
+            dst[x * 3 + 0] = src[x * 3 + 2];
+            dst[x * 3 + 1] = src[x * 3 + 1];
+            dst[x * 3 + 2] = src[x * 3 + 0];
+        }
+    }
+    BITMAPINFO bmi;
+    memset(&bmi, 0, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth = width;
+    bmi.bmiHeader.biHeight = -height;
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 24;
+    bmi.bmiHeader.biCompression = BI_RGB;
+    StretchDIBits(hdc, 0, 0, width, height, 0, 0, width, height, bgr, &bmi, DIB_RGB_COLORS, SRCCOPY);
+    HeapFree(GetProcessHeap(), 0, bgr);
     return 0;
 }
 
@@ -118,10 +189,19 @@ int dd_platform_run_shell(const char *cmd, char *out, int out_cap) {
 }
 
 #else
+int dd_platform_run_app(const char *title, int32_t width, int32_t height, const DDCallbacks *cbs) {
+    (void)title; (void)width; (void)height; (void)cbs;
+    fprintf(stderr, "DitDesktop Windows backend requires Windows (Win32 API).\n");
+    return -1;
+}
 int dd_platform_run_window(const char *title, int32_t width, int32_t height, DDDrawCallback draw_cb) {
     (void)title; (void)width; (void)height; (void)draw_cb;
     fprintf(stderr, "DitDesktop Windows backend requires Windows (Win32 API).\n");
     return -1;
+}
+void dd_platform_request_redraw(void) {}
+int dd_blit_rgb24(void *ctx, const uint8_t *rgb24, int32_t width, int32_t height) {
+    (void)ctx; (void)rgb24; (void)width; (void)height; return -1;
 }
 int dd_platform_clipboard_set(const char *text) { (void)text; return -1; }
 int dd_platform_clipboard_get(char *out, int out_cap) { (void)out; (void)out_cap; return -1; }

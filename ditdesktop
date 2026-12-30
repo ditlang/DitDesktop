@@ -16,22 +16,87 @@ if [ -z "$DIT_BIN" ]; then
   fi
 fi
 
+DITC_BIN="${DITC:-}"
+if [ -z "$DITC_BIN" ] && [ -x "$ROOT/../Dit/build/ditc" ]; then
+  DITC_BIN="$ROOT/../Dit/build/ditc"
+fi
+
+is_mac_arm64() {
+  [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ]
+}
+
+expand_dit() {
+  local entry="$1"
+  local out="$2"
+  python3 - "$entry" "$out" <<'PY'
+import pathlib, re, sys
+seen = set()
+def expand(p):
+    p = pathlib.Path(p).resolve()
+    if p in seen:
+        return ""
+    seen.add(p)
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^u\s+(\S+)", line)
+        if m:
+            out.append(expand(m.group(1)))
+        elif line.strip().startswith(";;") or line.strip().startswith("#"):
+            continue
+        elif line.strip():
+            out.append(line)
+    return "\n".join(out)
+pathlib.Path(sys.argv[2]).write_text(expand(sys.argv[1]) + "\n", encoding="utf-8")
+PY
+}
+
 CMD="${1:-help}"
 shift || true
 
 case "$CMD" in
   check)
-    for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_math.dt src/dd_easing.dt src/dd_color.dt src/dd_geometry.dt src/dd_focus.dt src/dd_tabs.dt src/dd_list.dt src/dd_form.dt src/dd_components.dt src/dd_engine.dt tests/core_test.dt; do
-      echo "checking $f"
-      "$DIT_BIN" check "$f"
-    done
+    if is_mac_arm64 && [ -x "$ROOT/../Dit/build/dit" ]; then
+      for f in src/dit_desktop.dt src/dd_layout.dt src/dd_widgets.dt src/dd_theme.dt src/dd_events.dt src/dd_math.dt src/dd_easing.dt src/dd_color.dt src/dd_geometry.dt src/dd_focus.dt src/dd_tabs.dt src/dd_list.dt src/dd_form.dt src/dd_components.dt src/dd_surface.dt src/dd_engine.dt tests/core_test.dt; do
+        echo "checking $f"
+        "$DIT_BIN" check "$f"
+      done
+    else
+      [ -n "$DITC_BIN" ] || { echo "error: ditc not found. Build Dit/build/ditc or set DITC=/path/to/ditc" >&2; exit 1; }
+      mkdir -p build
+      echo "checking src/dd_engine.dt (via ditc + clang)"
+      expand_dit "src/dd_engine.dt" "build/dd_engine.expanded.dt"
+      "$DITC_BIN" < "build/dd_engine.expanded.dt" > "build/dit_desktop.ll"
+      clang -O2 -Wno-override-module -c -x ir "build/dit_desktop.ll" -o "build/dit_desktop.o"
+      echo "ok: src/dd_engine.dt compiled cleanly to build/dit_desktop.o"
+    fi
+    ;;
+  engine)
+    mkdir -p build
+    if is_mac_arm64 && [ -x "$ROOT/../Dit/build/dit" ]; then
+      "$DIT_BIN" build --lib src/dd_engine.dt build/dit_desktop.o
+    else
+      [ -n "$DITC_BIN" ] || { echo "error: ditc not found. Build Dit/build/ditc or set DITC=/path/to/ditc" >&2; exit 1; }
+      expand_dit "src/dd_engine.dt" "build/dd_engine.expanded.dt"
+      "$DITC_BIN" < "build/dd_engine.expanded.dt" > "build/dit_desktop.ll"
+      clang -O2 -Wno-override-module -c -x ir "build/dit_desktop.ll" -o "build/dit_desktop.o"
+    fi
+    ls -lh build/dit_desktop.o
     ;;
   test)
-    "$DIT_BIN" run tests/core_test.dt
+    if is_mac_arm64 && [ -x "$ROOT/../Dit/build/dit" ]; then
+      "$DIT_BIN" run tests/core_test.dt
+    else
+      [ -n "$DITC_BIN" ] || { echo "error: ditc not found. Build Dit/build/ditc or set DITC=/path/to/ditc" >&2; exit 1; }
+      mkdir -p build
+      expand_dit "tests/core_test.dt" "build/core_test.expanded.dt"
+      "$DITC_BIN" < "build/core_test.expanded.dt" > "build/core_test.ll"
+      clang -O2 -Wno-override-module -x ir "build/core_test.ll" -o "build/core_test"
+      ./build/core_test
+    fi
     ;;
   build)
     mkdir -p build
-    "$DIT_BIN" build --lib src/dd_engine.dt build/dit_desktop.o
+    "$0" engine
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components.c -o build/dit_desktop_components.o
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_ext.c -o build/dit_desktop_components_ext.o
     clang -O2 -std=c99 -Wall -Wextra -Werror -Iinclude -c src/dit_desktop_components_v3.c -o build/dit_desktop_components_v3.o
@@ -51,11 +116,12 @@ case "$CMD" in
     ;;
   help|*)
     cat <<'EOF'
-DitDesktop CLI (lightweight desktop shell & UI component library for Dit)
+DitDesktop CLI (lightweight desktop shell & pure-Dit UI surface library for Dit)
 
 Usage:
-  ./ditdesktop check     Type & effect check all pure-Dit modules and tests
-  ./ditdesktop test      Run 41/41 deterministic pure-Dit assertions
+  ./ditdesktop check     Check pure-Dit modules (dit on macOS ARM64, ditc+clang on Linux/x86_64)
+  ./ditdesktop engine    Compile pure-Dit engine (f10..f159) to build/dit_desktop.o
+  ./ditdesktop test      Run 78/78 deterministic pure-Dit assertions
   ./ditdesktop build     Build hello_window & gallery native macOS apps
   ./ditdesktop gallery   Build and launch interactive component gallery
   ./ditdesktop run       Build and launch minimal hello window
