@@ -1,7 +1,9 @@
 // DitDesktop / src/macos/dit_desktop_macos.m
 // Reusable native macOS AppKit/Cocoa implementation for DitDesktop.
 
-#import "../include/dit_desktop.h"
+#import "../../include/dit_desktop.h"
+#include "../../include/dit_desktop_common.h"
+#include <string.h>
 
 NSColor *dd_color_rgb(int32_t rgb) {
     return [NSColor colorWithCalibratedRed:((rgb >> 16) & 0xFF) / 255.0
@@ -662,4 +664,130 @@ void dd_run_window_app(NSString *title, CGFloat width, CGFloat height, NSView *c
         app.delegate = del;
         [app run];
     }
+}
+
+// --- Cross-platform C-ABI implementation (dit_desktop_common.h) ---
+
+static DDCallbacks g_dd_mac_cbs;
+static NSView *g_dd_mac_view = nil;
+
+@interface DDMacCanvasView : NSView
+@end
+
+@implementation DDMacCanvasView
+- (BOOL)isFlipped { return YES; }
+- (BOOL)acceptsFirstResponder { return YES; }
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    CGContextRef cg = [[NSGraphicsContext currentContext] CGContext];
+    NSRect b = self.bounds;
+    if (g_dd_mac_cbs.on_draw && cg) {
+        g_dd_mac_cbs.on_draw(cg, (int32_t)b.size.width, (int32_t)b.size.height);
+    }
+}
+- (void)keyDown:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_key) {
+        NSString *chars = event.charactersIgnoringModifiers;
+        int32_t kv = (chars.length > 0) ? (int32_t)[chars characterAtIndex:0] : (int32_t)event.keyCode;
+        g_dd_mac_cbs.on_key(kv, (int32_t)event.modifierFlags);
+    }
+}
+- (void)mouseDown:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_mouse_down) {
+        NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
+        g_dd_mac_cbs.on_mouse_down((int32_t)p.x, (int32_t)p.y, 1);
+    }
+}
+- (void)mouseMoved:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_mouse_move) {
+        NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
+        g_dd_mac_cbs.on_mouse_move((int32_t)p.x, (int32_t)p.y, 0);
+    }
+}
+- (void)scrollWheel:(NSEvent *)event {
+    if (g_dd_mac_cbs.on_scroll) {
+        g_dd_mac_cbs.on_scroll((int32_t)event.scrollingDeltaX, (int32_t)event.scrollingDeltaY);
+    }
+}
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    if (g_dd_mac_cbs.on_resize) {
+        g_dd_mac_cbs.on_resize((int32_t)newSize.width, (int32_t)newSize.height);
+    }
+}
+@end
+
+int dd_platform_run_app(const char *title, int32_t width, int32_t height, const DDCallbacks *cbs) {
+    memset(&g_dd_mac_cbs, 0, sizeof(g_dd_mac_cbs));
+    if (cbs) g_dd_mac_cbs = *cbs;
+    NSString *nsTitle = title ? [NSString stringWithUTF8String:title] : @"DitDesktop";
+    CGFloat w = width > 0 ? (CGFloat)width : 1080.0;
+    CGFloat h = height > 0 ? (CGFloat)height : 680.0;
+    DDMacCanvasView *view = [[DDMacCanvasView alloc] initWithFrame:NSMakeRect(0, 0, w, h)];
+    g_dd_mac_view = view;
+    dd_run_window_app(nsTitle, w, h, view);
+    g_dd_mac_view = nil;
+    return 0;
+}
+
+int dd_platform_run_window(const char *title, int32_t width, int32_t height, DDDrawCallback draw_cb) {
+    DDCallbacks cbs;
+    memset(&cbs, 0, sizeof(cbs));
+    cbs.on_draw = draw_cb;
+    return dd_platform_run_app(title, width, height, &cbs);
+}
+
+void dd_platform_request_redraw(void) {
+    if (g_dd_mac_view) {
+        [g_dd_mac_view setNeedsDisplay:YES];
+    }
+}
+
+int dd_blit_rgb24(void *ctx, const uint8_t *rgb24, int32_t width, int32_t height) {
+    if (!ctx || !rgb24 || width <= 0 || height <= 0) return -1;
+    CGContextRef cg = (CGContextRef)ctx;
+    CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
+    size_t size = (size_t)width * (size_t)height * 3;
+    CGDataProviderRef prov = CGDataProviderCreateWithData(NULL, rgb24, size, NULL);
+    CGImageRef img = CGImageCreate((size_t)width, (size_t)height, 8, 24, (size_t)width * 3, cs,
+                                   kCGBitmapByteOrderDefault | kCGImageAlphaNone, prov, NULL, false, kCGRenderingIntentDefault);
+    if (img) {
+        CGContextSaveGState(cg);
+        CGContextTranslateCTM(cg, 0, (CGFloat)height);
+        CGContextScaleCTM(cg, 1.0, -1.0);
+        CGContextDrawImage(cg, CGRectMake(0, 0, (CGFloat)width, (CGFloat)height), img);
+        CGContextRestoreGState(cg);
+        CGImageRelease(img);
+    }
+    CGDataProviderRelease(prov);
+    CGColorSpaceRelease(cs);
+    return img ? 0 : -1;
+}
+
+int dd_platform_clipboard_set(const char *text) {
+    if (!text) return -1;
+    NSPasteboard *pb = [NSPasteboard generalPasteboard];
+    [pb clearContents];
+    return [pb setString:[NSString stringWithUTF8String:text] forType:NSPasteboardTypeString] ? 0 : -1;
+}
+
+int dd_platform_clipboard_get(char *out, int out_cap) {
+    if (!out || out_cap <= 0) return -1;
+    NSString *s = [[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString];
+    if (!s) return -1;
+    const char *utf8 = [s UTF8String];
+    if (!utf8) return -1;
+    strncpy(out, utf8, (size_t)(out_cap - 1));
+    out[out_cap - 1] = '\0';
+    return 0;
+}
+
+int dd_platform_run_shell(const char *cmd, char *out, int out_cap) {
+    if (!cmd || !out || out_cap <= 0) return -1;
+    NSString *res = dd_run_shell([NSString stringWithUTF8String:cmd], nil);
+    const char *utf8 = [res UTF8String];
+    if (!utf8) { out[0] = '\0'; return 0; }
+    strncpy(out, utf8, (size_t)(out_cap - 1));
+    out[out_cap - 1] = '\0';
+    return 0;
 }
